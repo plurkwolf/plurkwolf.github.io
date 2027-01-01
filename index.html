@@ -4,35 +4,361 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>人狼君說明書</title>
-<meta name="description" content="噗浪人狼遊戲「人狼君」的玩家說明書">
+<meta name="description" content="噗浪人狼遊戲「人狼君」的玩家說明書：怎麼開村、進村、投票，以及職業、道具與指令。">
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  color: #24262d;
-  background: #f6f5f1;
-  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  line-height: 1.8;
+:root {
+  --ink: #24262d; --soft: #5b6170; --paper: #f6f5f1; --card: #ffffff; --line: #dcd9cf;
+  --night: #1d2536; --moon: #f2e3b0; --link: #2c5aa0;
+  --human: #2f7d5b; --wolf: #b23a3a; --fox: #b8661b;
 }
-header { color: #f4f1e6; background: #1d2536; }
-.inner { max-width: 760px; margin: 0 auto; padding: 48px 24px; }
-h1 { margin: 0; font-size: 40px; line-height: 1.3; }
-header p { margin: 8px 0 0; color: #c3c9d6; font-size: 18px; }
-@media (max-width: 480px) {
-  .inner { padding: 32px 20px; }
-  h1 { font-size: 32px; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 64px; }
+body {
+  margin: 0; color: var(--ink); background: var(--paper);
+  font: 17px/1.8 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: var(--link); }
+.inner { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+header { color: #f4f1e6; background: var(--night); overflow: hidden; }
+header .inner { padding-top: 48px; }
+h1 { margin: 0; font-size: clamp(34px, 7vw, 50px); line-height: 1.2; }
+header p { margin: 12px 0 0; color: #ccd2df; max-width: 32em; }
+header svg { display: block; width: 100%; height: clamp(120px, 22vw, 220px); margin-top: 8px; }
+
+nav { position: sticky; top: 0; z-index: 1; background: var(--card); border-bottom: 1px solid var(--line); }
+nav .inner { display: flex; gap: 4px; overflow-x: auto; }
+nav a { flex: none; padding: 10px 12px; font-size: 15px; color: var(--ink); text-decoration: none; }
+nav a:hover, nav a:focus-visible { color: var(--link); text-decoration: underline; }
+
+section { padding: 44px 0 8px; }
+h2 { margin: 0 0 12px; font-size: 28px; line-height: 1.35; }
+h3 { margin: 28px 0 6px; font-size: 20px; line-height: 1.45; }
+p { margin: 0 0 14px; }
+ul, ol { margin: 0 0 16px; padding-left: 1.5em; }
+li { margin-bottom: 6px; }
+kbd { padding: 2px 7px; font: inherit; font-weight: 700; background: #e9e5d8; border-radius: 4px; }
+.note { padding: 14px 18px; background: #ece8db; border-radius: 6px; }
+
+.talk { margin: 20px 0; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.talk p { margin: 0 0 10px; }
+.talk p:last-child { margin: 0; }
+.talk b { display: inline-block; margin-right: 8px; color: var(--link); }
+.talk .bot b { color: var(--wolf); }
+.talk i { margin-right: 6px; padding: 1px 6px; font-style: normal; font-size: 14px; color: #fff; background: #6b7285; border-radius: 4px; }
+
+.scroll { overflow-x: auto; margin-bottom: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+tr:last-child > * { border-bottom: 0; }
+thead th { font-size: 15px; color: var(--soft); white-space: nowrap; }
+tbody th { white-space: nowrap; }
+.stack td[data-l="主角"], .stack td[data-l="誰能用"] { white-space: nowrap; }
+.human th { color: var(--human); } .wolf th { color: var(--wolf); } .fox th { color: var(--fox); }
+.num th, .num td { padding: 7px 10px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+dt { margin-top: 18px; font-weight: 700; }
+dd { margin: 2px 0 0; }
+footer { margin-top: 48px; padding: 24px 0; font-size: 15px; color: #ccd2df; background: var(--night); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  h2 { font-size: 25px; }
+  .stack, .stack tbody, .stack tr, .stack th, .stack td { display: block; }
+  .stack thead { display: none; }
+  .stack tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .stack tr:last-child { border-bottom: 0; }
+  .stack th, .stack td, .stack td[data-l] { padding: 0; border: 0; white-space: normal; }
+  .stack td[data-l]::before { content: attr(data-l) "："; color: var(--soft); }
 }
 </style>
 </head>
 <body>
+
 <header>
   <div class="inner">
     <h1>人狼君說明書</h1>
-    <p>在噗浪上玩的人狼遊戲</p>
+    <p>在噗浪上玩的人狼遊戲。發一則噗就能開村，朋友回應就能加入，人數不夠時由 NPC 補滿。</p>
   </div>
+  <svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="880" cy="66" r="46" fill="#f2e3b0"/>
+    <circle cx="866" cy="56" r="8" fill="#e0cf97"/><circle cx="893" cy="80" r="11" fill="#e0cf97"/>
+    <path d="M0 150 Q180 70 380 130 T760 120 T1200 100 V220 H0Z" fill="#2b3650"/>
+    <path d="M0 185 Q260 130 560 165 T1200 150 V220 H0Z" fill="#131a28"/>
+    <g fill="#0c111c">
+      <path d="M392 182v-42l34-28 34 28v42zM474 186v-32l26-22 26 22v32zM640 184v-48l38-30 38 30v48zM736 184v-30l24-20 24 20v30z"/>
+      <path d="M446 132v-32h9v40z"/>
+    </g>
+    <g fill="#f2e3b0">
+      <path d="M418 148h16v16h-16zM493 158h13v13h-13zM660 144h13v15h-13zM683 144h13v15h-13zM754 158h12v12h-12z"/>
+    </g>
+  </svg>
 </header>
+
+<nav aria-label="目錄">
+  <div class="inner">
+    <a href="#start">快速上手</a>
+    <a href="#flow">一局流程</a>
+    <a href="#jobs">職業</a>
+    <a href="#win">勝負</a>
+    <a href="#hero">主角村</a>
+    <a href="#items">道具</a>
+    <a href="#commands">指令</a>
+    <a href="#count">人數表</a>
+    <a href="#faq">常見問題</a>
+  </div>
+</nav>
+
 <main class="inner">
-  <p>說明書製作中。</p>
+
+<p class="note" style="margin-top:28px">這是初版，內容還在整理。如果和遊戲中的訊息不同，以遊戲中的訊息為準。</p>
+
+<section id="start">
+  <h2>快速上手</h2>
+  <ol>
+    <li><strong>加人狼君為好友。</strong>這樣人狼君才看得到你的噗。</li>
+    <li><strong>發一則新噗，內容包含</strong> <kbd>開村</kbd>。你就是這個村的村長，會自動進村。</li>
+    <li><strong>朋友在這則噗回應</strong> <kbd>進村</kbd> 就能加入。</li>
+    <li><strong>等 10 分鐘報名結束</strong>，或由村長回應 <kbd>開始</kbd> 提早開始。</li>
+  </ol>
+  <div class="talk">
+    <p><b>小明</b>開村！有人要一起玩嗎</p>
+    <p class="bot"><b>人狼君</b>小明 村長進入了村莊<br>加入村莊請喊「進村」</p>
+    <p><b>小華</b>進村</p>
+    <p class="bot"><b>人狼君</b>小華 進入了村莊<br>目前村莊人數：2人</p>
+    <p><b>小明</b>開始</p>
+  </div>
+  <p>不到 15 人時，遊戲會自動用 NPC 補到 15 人，所以一個人也能開村。一村最多 30 人。</p>
+
+  <h3>一般村和主角村</h3>
+  <ul>
+    <li><strong>一般村</strong>：職業隨機分配，占卜、襲擊、處刑都自動進行。你不用下指令，看著村子的命運發展就好，職業到結算時才公布。</li>
+    <li><strong>主角村</strong>：村長在報名時使用主角道具，成為占卜師、人狼或妖狐。大家要投票決定行動，一起幫主角獲勝。詳見<a href="#hero">主角村</a>。</li>
+  </ul>
+</section>
+
+<section id="flow">
+  <h2>一局流程</h2>
+  <ol>
+    <li><strong>報名</strong>：10 分鐘。可以進村、改名、使用道具。</li>
+    <li><strong>公布名單</strong>：列出村裡所有人，以及各職業有幾位，但不會說誰是什麼職業。</li>
+    <li><strong>夜晚</strong>：人狼襲擊、占卜師占卜、獵人守護。</li>
+    <li><strong>早晨</strong>：公布昨晚的死者和遺書。人狼沒有得手時，就是平靜的夜晚。</li>
+    <li><strong>白天</strong>：村民聊天，偶爾有人撿到金幣或轉噗石。</li>
+    <li><strong>傍晚</strong>：處刑一位可疑的人。</li>
+    <li><strong>重複夜晚到傍晚</strong>，直到分出勝負。</li>
+    <li><strong>結算</strong>：公布所有人的職業和死因，發放獎勵。之後有機會出現旅行商人或禮物箱。</li>
+  </ol>
+  <p>一般村的一天大約 2 分鐘。就算你死了，還是可能有人在你墓前放金幣，主角村也能繼續投票。</p>
+</section>
+
+<section id="jobs">
+  <h2>職業</h2>
+  <h3>村民陣營</h3>
+  <div class="scroll"><table class="stack human">
+    <thead><tr><th>職業</th><th>能力</th></tr></thead>
+    <tbody>
+      <tr><th>村民</th><td>沒有特殊能力。</td></tr>
+      <tr><th>占卜師</th><td>每晚占卜一個人，知道他是不是人狼。占卜到妖狐時會咒殺牠。死亡時，占卜結果會寫在遺書裡。</td></tr>
+      <tr><th>靈能者</th><td>知道被處刑的人是不是狼。死亡時，結果會寫在遺書裡。</td></tr>
+      <tr><th>獵人</th><td>第二晚起守護村民，可能擋下人狼的襲擊，但不能守護自己。</td></tr>
+      <tr><th>共有者</th><td>彼此知道身分。其中一位死亡時，遺書會公布同伴是誰。</td></tr>
+      <tr><th>戀人</th><td>一位死亡，另一位會跟著殉情。有時會取代共有者出現，週末機率較高，情人節一定出現。</td></tr>
+      <tr><th>埋毒者</th><td>被人狼襲擊時，會毒死一匹人狼。被處刑時，會隨機毒死一個人。</td></tr>
+    </tbody>
+  </table></div>
+  <h3>人狼陣營</h3>
+  <div class="scroll"><table class="stack wolf">
+    <thead><tr><th>職業</th><th>能力</th></tr></thead>
+    <tbody>
+      <tr><th>人狼</th><td>每晚一起襲擊一個人。</td></tr>
+      <tr><th>狂人</th><td>站在人狼那邊的人類，會幫人狼掩護。占卜和靈能的結果都是人。</td></tr>
+    </tbody>
+  </table></div>
+  <h3>妖狐陣營</h3>
+  <div class="scroll"><table class="stack fox">
+    <thead><tr><th>職業</th><th>能力</th></tr></thead>
+    <tbody>
+      <tr><th>妖狐</th><td>被人狼襲擊也不會死，但被占卜就會死亡。</td></tr>
+      <tr><th>背德</th><td>站在妖狐那邊的人類，占卜結果是人。妖狐死亡時會跟著自殺。</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="win">
+  <h2>怎樣算贏</h2>
+  <ul>
+    <li><strong>村民陣營</strong>：人狼全部死亡，而且妖狐也死了。</li>
+    <li><strong>人狼陣營</strong>：活著的人類不比人狼多，而且妖狐已經死了。</li>
+    <li><strong>妖狐陣營</strong>：村民或人狼達成條件時，妖狐還活著，勝利就由妖狐搶走。</li>
+    <li><strong>戀人</strong>：全村只剩戀人活著時，由戀人獲勝。</li>
+  </ul>
+  <p>陣營獲勝就算贏，自己死了也一樣。計算人數時，狂人和背德算人類。</p>
+</section>
+
+<section id="hero">
+  <h2>主角村</h2>
+  <p>村長在報名時回應下面的指令，就會消耗一顆道具，成為本村主角。<strong>全村玩家不論自己是什麼職業，都以主角獲勝為目標。</strong></p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>村長回應</th><th>主角</th><th>夜晚</th><th>白天</th></tr></thead>
+    <tbody>
+      <tr><th>使用水晶球</th><td data-l="主角">占卜師</td><td data-l="夜晚">全體投票決定占卜誰。</td><td data-l="白天">主角指定要處刑的人。成功率看威望，占出人狼可以提高威望。</td></tr>
+      <tr><th>使用人狼果實</th><td data-l="主角">人狼</td><td data-l="夜晚">全體投票決定襲擊誰。</td><td data-l="白天">主角選擇保持低調、陷害一個人，或全體人狼集中投票。</td></tr>
+      <tr><th>使用殺生石</th><td data-l="主角">妖狐</td><td data-l="夜晚">主角選擇今晚的行動。</td><td data-l="白天">全體投票決定魅惑誰。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>怎麼投票</h3>
+  <ul>
+    <li>看到人狼君發出 ☑ 開頭的題目後，<strong>回應那位玩家的名字</strong>就好。</li>
+    <li>一次只寫一個名字。改變主意時再回應一次，以最後一次為準。</li>
+    <li>最後會從大家的票裡抽出一張，所以越多人投同一個人，越可能選中他。</li>
+    <li>時間大約 40 到 90 秒，題目會寫。大家都投完就會提早結束。</li>
+    <li>死掉的玩家也可以投票。</li>
+  </ul>
+  <div class="talk">
+    <p class="bot"><b>人狼君</b>☑ 第1天，請 全體玩家 投票<br>今晚 小明(占卜師) 要占卜誰？</p>
+    <p><b>小華</b>阿土伯</p>
+  </div>
+
+  <h3>主角要選行動時</h3>
+  <p>回應題目裡的<strong>數字</strong>，需要對象時在後面加上名字，例如 <kbd>2 阿土伯</kbd>。數字要放在最前面。</p>
+  <p>妖狐的行動會消耗妖氣，冥想可以恢復。能選的行動每晚不同，以題目列出的編號為準。</p>
+
+  <h3>獎勵</h3>
+  <ul>
+    <li>主角獲勝時，金幣依每個人的投票率分配，所以<strong>每次都投票最划算</strong>。</li>
+    <li>村長會得到另一種主角道具，投票率 8 成以上的玩家也有機會得到。</li>
+    <li>占卜師獲勝得到殺生石，人狼獲勝得到水晶球，妖狐獲勝得到人狼果實。</li>
+  </ul>
+  <p class="note">主角道具不能在商店買賣。還沒有的話，先加入別人的主角村，努力投票就有機會拿到第一顆。</p>
+</section>
+
+<section id="items">
+  <h2>道具與金幣</h2>
+  <p>發一則新噗寫 <kbd>人狼資訊</kbd>，就能查看自己的金幣和道具。</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>道具</th><th>效果</th><th>誰能用</th><th>商人定價</th></tr></thead>
+    <tbody>
+      <tr><th>召喚書籤</th><td data-l="效果">免費召喚次數用完後，每張可再召喚一位 NPC。</td><td data-l="誰能用">村長</td><td data-l="商人定價">90 金幣</td></tr>
+      <tr><th>良民徽章</th><td data-l="效果">減少村民對你的懷疑，比較不會被處刑。</td><td data-l="誰能用">村裡的玩家</td><td data-l="商人定價">70 金幣</td></tr>
+      <tr><th>轉噗石</th><td data-l="效果">人狼君幫你轉噗，報名時間延長 10 分鐘。</td><td data-l="誰能用">村長</td><td data-l="商人定價">1000 金幣</td></tr>
+      <tr><th>賢者藥水</th><td data-l="效果">開始時用私噗告訴你所有人的職業。不能和主角道具一起用。</td><td data-l="誰能用">村長</td><td data-l="商人定價">買不到，可以賣</td></tr>
+      <tr><th>水晶球<br>人狼果實<br>殺生石</th><td data-l="效果">成為主角，見<a href="#hero">主角村</a>。</td><td data-l="誰能用">村長</td><td data-l="商人定價">不能買賣</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>怎麼得到金幣</h3>
+  <ul>
+    <li>遊戲獲勝的獎勵，明細會在結算時公布。</li>
+    <li>白天偶爾撿到金幣。別人在你的村裡撿到時，村長也會分到稅金。</li>
+    <li>同一天玩太多局一般村，獎勵會減少，隔天恢復。主角村不受影響。</li>
+  </ul>
+
+  <h3>旅行商人</h3>
+  <p>遊戲結束後，旅行商人有時會在那則噗裡擺攤一小時。私噗的村莊不會出現。</p>
+  <ul>
+    <li>買：發語詞選【買】，回應道具名稱和數量，例如 <kbd>召喚書籤 3</kbd>。</li>
+    <li>賣：發語詞選【賣】，寫法相同，價格是定價的一半。</li>
+    <li>沒寫數量就是 1 個。沒參加這一局的人也能交易。</li>
+  </ul>
+
+  <h3>禮物箱</h3>
+  <p>村長的陣營獲勝時，有機會出現禮物箱。<strong>村長</strong>在 10 分鐘內回應 <kbd>射擊氣球</kbd> 就能打開，裡面有金幣和道具，賢者藥水也是從這裡得到。</p>
+</section>
+
+<section id="commands">
+  <h2>指令一覽</h2>
+  <h3>發新噗</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>內容</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><th>開村</th><td>開一個新的村莊。一個人同時只能有一個村。</td></tr>
+      <tr><th>廢村</th><td>放棄自己的村莊，要寫在噗的最前面。還在報名時，用掉的道具和金幣會退還。</td></tr>
+      <tr><th>人狼資訊</th><td>查看金幣和道具。</td></tr>
+      <tr><th>人狼遺書:內容</th><td>設定你死亡時公布的遺書，不到 100 字，最多 5 行。請用半形冒號。</td></tr>
+      <tr><th>人狼遺書</th><td>查看目前的遺書。</td></tr>
+      <tr><th>人狼遺書:</th><td>冒號後面不寫內容，就會清除遺書。</td></tr>
+      <tr><th>人狼進村限制1</th><td>你開的村只能匿名進村。改成 <kbd>人狼進村限制0</kbd> 就取消。</td></tr>
+      <tr><th>人狼回噗率 30</th><td>設定人狼君平常回你噗的機率，0 到 100。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>報名時回應：所有人</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>內容</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><th>進村</th><td>用噗浪的顯示名稱加入。</td></tr>
+      <tr><th>【希望】名字進村</th><td>用別的名字加入，最多 15 個字。已經進村的人也能這樣改名一次。</td></tr>
+      <tr><th>使用良民徽章</th><td>要先進村。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>報名時回應：村長</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>內容</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><th>開始</th><td>不等報名時間，直接開始。</td></tr>
+      <tr><th>【打算】名字進村</th><td>召喚一位你取名的 NPC。免費次數寫在開村訊息裡。</td></tr>
+      <tr><th>【打算】延長報名時間+10</th><td>延長 10 分鐘。每分鐘 10 金幣，一村最多延長 50 分鐘。</td></tr>
+      <tr><th>@帳號 新名字 命名</th><td>幫玩家改名，每位玩家一次。</td></tr>
+      <tr><th>使用轉噗石</th><td>這則噗要允許轉噗。</td></tr>
+      <tr><th>使用賢者藥水</th><td>不能和主角道具一起用。</td></tr>
+      <tr><th>使用水晶球<br>使用人狼果實<br>使用殺生石</th><td>開主角村，一村只能選一種。</td></tr>
+    </tbody>
+  </table></div>
+  <p>【　】是噗浪的發語詞，要從選單選，不是打在內容裡。</p>
+</section>
+
+<section id="count">
+  <h2>各人數的職業分配</h2>
+  <p>出現戀人時，其中兩位共有者會換成戀人，其餘共有者換成村民。</p>
+  <div class="scroll"><table class="num">
+    <thead><tr><th>人數</th><th>村民</th><th>人狼</th><th>占卜師</th><th>靈能者</th><th>狂人</th><th>獵人</th><th>共有者</th><th>妖狐</th><th>埋毒者</th><th>背德</th></tr></thead>
+    <tbody>
+      <tr><th>15</th><td>6</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>1</td><td>–</td><td>–</td></tr>
+      <tr><th>16</th><td>6</td><td>3</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>1</td><td>–</td><td>–</td></tr>
+      <tr><th>17</th><td>7</td><td>3</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>1</td><td>–</td><td>–</td></tr>
+      <tr><th>18</th><td>8</td><td>3</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>1</td><td>–</td><td>–</td></tr>
+      <tr><th>19</th><td>9</td><td>3</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>1</td><td>–</td><td>–</td></tr>
+      <tr><th>20</th><td>8</td><td>4</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>1</td><td>1</td><td>–</td></tr>
+      <tr><th>21</th><td>8</td><td>4</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><th>22</th><td>9</td><td>4</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><th>23</th><td>10</td><td>4</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><th>24</th><td>10</td><td>5</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><th>25</th><td>10</td><td>6</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><th>26</th><td>11</td><td>6</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><th>27</th><td>11</td><td>6</td><td>1</td><td>1</td><td>1</td><td>1</td><td>3</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><th>28</th><td>11</td><td>6</td><td>2</td><td>1</td><td>1</td><td>1</td><td>3</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><th>29</th><td>11</td><td>6</td><td>2</td><td>2</td><td>1</td><td>1</td><td>3</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><th>30</th><td>11</td><td>7</td><td>2</td><td>2</td><td>1</td><td>1</td><td>3</td><td>1</td><td>1</td><td>1</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="faq">
+  <h2>常見問題</h2>
+  <dl>
+    <dt>發了「開村」，人狼君沒有反應？</dt>
+    <dd>確認你和人狼君是好友，而且這則噗不是偷偷說、沒有關閉回應。人狼君要看得到、也能回應這則噗。</dd>
+    <dt>喊了「進村」卻沒加入？</dt>
+    <dd>可能是用了匿名回應、村子已經滿 30 人，或這個村只限匿名進村。只限匿名時，請用【希望】名字進村。</dd>
+    <dt>我的名字後面為什麼多了 (2)？</dt>
+    <dd>同一村不能有相同的名字，撞名時會自動加上編號。</dd>
+    <dt>怎麼知道自己是什麼職業？</dt>
+    <dd>一般村要到結算才會公布。村長使用賢者藥水，可以在開始時知道所有人的職業。</dd>
+    <dt>我設定的遺書沒有出現？</dt>
+    <dd>遺書在死亡時才會公布。占卜師、靈能者和共有者的遺書會改成他們的線索。</dd>
+    <dt>指令為什麼被忽略？</dt>
+    <dd>短時間內發太多指令會暫時不處理，等一分鐘再試。道具或金幣不夠時，也可能不會有回應。</dd>
+    <dt>遊戲中途停了，道具會不見嗎？</dt>
+    <dd>因為系統問題提前結束時，道具和金幣會退還。遊戲開始後自己廢村或刪噗，就不會退還。</dd>
+  </dl>
+</section>
+
 </main>
+
+<footer><div class="inner">人狼君說明書　初版</div></footer>
 </body>
 </html>
