@@ -182,7 +182,7 @@ footer a { color: #fff; }
     <p class="tip" style="margin: 0 0 22px"><span class="em" aria-hidden="true">📢</span><span><strong>關於這個遊戲</strong><br>人狼君是個人興趣做的免費遊戲。規則、價格、獎勵、機率和道具都可能隨時調整，大的調整會盡量公告，不提供補償。遊戲偶爾也可能出錯或暫停，請抱著輕鬆的心情玩。</span></p>
     <ol class="steps">
       <li><span class="em" aria-hidden="true">🤝</span><h3>加好友</h3><p>加人狼君為好友，牠才看得到你的噗。</p></li>
-      <li><span class="em" aria-hidden="true">🏡</span><h3>開村</h3><p>發一則新噗，內容包含 <kbd>開村</kbd>。你就是村長，會自動進村。</p></li>
+      <li><span class="em" aria-hidden="true">🏡</span><h3>開村</h3><p>發一則新噗，內容包含 <kbd>開村</kbd>。你就是村長，會自動進村。想開主角村，要在這時就寫好道具。</p></li>
       <li><span class="em" aria-hidden="true">🚪</span><h3>找朋友進村</h3><p>朋友在這則噗回應 <kbd>進村</kbd> 就能加入。</p></li>
       <li><span class="em" aria-hidden="true">🌄</span><h3>開始</h3><p>等 10 分鐘報名結束，或由村長回應 <kbd>開始</kbd> 提早開始。</p></li>
     </ol>
@@ -192,7 +192,7 @@ footer a { color: #fff; }
     <h3>兩種玩法</h3>
     <div class="two">
       <div class="box"><h4>🏡 一般村</h4><p>職業隨機分配，占卜、襲擊、處刑都自動進行。你不用下指令，看著村子的命運發展就好，職業到結算時才公布。</p></div>
-      <div class="box"><h4>👑 主角村</h4><p>村長在報名時使用主角道具，成為占卜師、人狼或妖狐。大家投票決定行動，一起幫主角獲勝。<a href="#hero">看主角村怎麼玩</a></p></div>
+      <div class="box"><h4>👑 主角村</h4><p>村長開村時寫上主角道具，成為占卜師、人狼或妖狐。大家投票決定行動，一起幫主角獲勝。<a href="#hero">看主角村怎麼玩</a></p></div>
     </div>
   </div>
 </section>
@@ -261,17 +261,17 @@ footer a { color: #fff; }
 <section id="hero" class="night">
   <div class="inner">
     <div class="head"><span class="em" aria-hidden="true">👑</span><div><h2>主角村</h2><p>全村玩家不論自己是什麼職業，都以主角獲勝為目標。</p></div></div>
-    <p>村長在報名時使用一顆主角道具，就會成為本村主角。三種主角的玩法不同：</p>
+    <p>開村時在「開村」後面接著寫主角道具，就會用掉一顆，成為本村主角。開村後不能再改。三種主角的玩法不同：</p>
     <div class="three">
-      <div class="box"><span class="em" aria-hidden="true">🔮</span><h3>占卜師</h3><p class="use">使用水晶球</p>
+      <div class="box"><span class="em" aria-hidden="true">🔮</span><h3>占卜師</h3><p class="use">開村 水晶球</p>
         <p><strong>🌙 夜晚</strong>　全體投票決定占卜誰。</p>
         <p><strong>☀️ 白天</strong>　主角指定要處刑的人。成功率看威望，占出人狼可以提高威望。</p>
         <p><strong>🎁 獲勝</strong>　得到殺生石。</p></div>
-      <div class="box"><span class="em" aria-hidden="true">🐺</span><h3>人狼</h3><p class="use">使用人狼果實</p>
+      <div class="box"><span class="em" aria-hidden="true">🐺</span><h3>人狼</h3><p class="use">開村 人狼果實</p>
         <p><strong>🌙 夜晚</strong>　全體投票決定襲擊誰。</p>
         <p><strong>☀️ 白天</strong>　主角選擇保持低調、陷害一個人，或全體人狼集中投票。</p>
         <p><strong>🎁 獲勝</strong>　得到水晶球。</p></div>
-      <div class="box"><span class="em" aria-hidden="true">🦊</span><h3>妖狐</h3><p class="use">使用殺生石</p>
+      <div class="box"><span class="em" aria-hidden="true">🦊</span><h3>妖狐</h3><p class="use">開村 殺生石</p>
         <p><strong>🌙 夜晚</strong>　主角選擇今晚的行動。妖術會消耗妖氣，冥想可以恢復。</p>
         <p><strong>☀️ 白天</strong>　全體投票決定魅惑誰。</p>
         <p><strong>🎁 獲勝</strong>　得到人狼果實。</p></div>
@@ -310,10 +310,10 @@ footer a { color: #fff; }
     <div class="head"><span class="em" aria-hidden="true">🎒</span><div><h2>道具與金幣</h2><p>發一則新噗寫「人狼資訊」，就能查看自己有什麼。</p></div></div>
     <div class="three">
       <div class="box"><span class="em" aria-hidden="true">🎫</span><h3>召喚書籤</h3><p>免費召喚次數用完後，每張可再召喚一位 NPC。</p><p class="meta"><span>村長用</span><span>💰 90</span></p></div>
-      <div class="box"><span class="em" aria-hidden="true">🔰</span><h3>良民徽章</h3><p>減少村民對你的懷疑，比較不會被處刑。</p><p class="meta"><span>村裡的玩家都能用</span><span>💰 70</span></p></div>
+      <div class="box"><span class="em" aria-hidden="true">🔰</span><h3>良民徽章</h3><p>減少村民對你的懷疑，比較不會被處刑。主角村不能使用。</p><p class="meta"><span>一般村的玩家都能用</span><span>💰 70</span></p></div>
       <div class="box"><span class="em" aria-hidden="true">🔁</span><h3>轉噗石</h3><p>人狼君幫你轉噗，報名時間延長 10 分鐘。</p><p class="meta"><span>村長用</span><span>💰 1000</span></p></div>
-      <div class="box"><span class="em" aria-hidden="true">🍷</span><h3>賢者藥水</h3><p>開始時用私噗告訴你所有人的職業。不能和主角道具一起用。</p><p class="meta"><span>村長用</span><span>買不到，可以賣</span></p></div>
-      <div class="box"><span class="em" aria-hidden="true">🔮🍎💎</span><h3>水晶球、人狼果實、殺生石</h3><p>成為主角，見<a href="#hero">主角村</a>。</p><p class="meta"><span>村長用</span><span>不能買賣</span></p></div>
+      <div class="box"><span class="em" aria-hidden="true">🍷</span><h3>賢者藥水</h3><p>開始時用私噗告訴你所有人的職業。主角村不能使用。</p><p class="meta"><span>村長用</span><span>買不到，可以賣</span></p></div>
+      <div class="box"><span class="em" aria-hidden="true">🔮🍎💎</span><h3>水晶球、人狼果實、殺生石</h3><p>開村時使用，成為主角，見<a href="#hero">主角村</a>。</p><p class="meta"><span>村長用</span><span>不能買賣</span></p></div>
     </div>
 
     <h3>💰 怎麼得到金幣</h3>
@@ -353,6 +353,9 @@ footer a { color: #fff; }
     <h3 class="group">📝 發新噗</h3>
     <div class="cmds">
       <article class="cmd"><h4>開村</h4><p>開一個新的村莊。一個人同時只能有一個村。</p><div class="chat"><p><b>小明</b><span>無聊，開村！</span></p><p class="bot"><b>人狼君</b><span>🏡 小明 村長進入了村莊</span></p></div></article>
+      <article class="cmd"><h4>開村 水晶球</h4><p>開占卜師主角村。道具要緊接在「開村」後面，不夠就不會開村。</p><div class="chat"><p><b>小明</b><span>開村 水晶球</span></p><p class="bot"><b>人狼君</b><span>🏡 小明 村長進入了村莊<br>👑 占卜師主角村，村長是主角</span></p></div></article>
+      <article class="cmd"><h4>開村 人狼果實</h4><p>開人狼主角村。</p><div class="chat"><p><b>小明</b><span>開村 人狼果實</span></p><p class="bot"><b>人狼君</b><span>🏡 小明 村長進入了村莊<br>👑 人狼主角村，村長是主角</span></p></div></article>
+      <article class="cmd"><h4>開村 殺生石</h4><p>開妖狐主角村。</p><div class="chat"><p><b>小明</b><span>開村 殺生石</span></p><p class="bot"><b>人狼君</b><span>🏡 小明 村長進入了村莊<br>👑 妖狐主角村，村長是主角</span></p></div></article>
       <article class="cmd"><h4>廢村</h4><p>放棄自己的村莊，要寫在噗的最前面。還在報名時，用掉的道具和金幣會退還。</p><div class="chat"><p><b>小明</b><span>廢村</span></p><p class="bot"><b>人狼君</b><span>👋 已刪除您的上一個村莊，請稍候再試開新村莊</span></p></div></article>
       <article class="cmd"><h4>人狼資訊</h4><p>查看自己的所有資訊：道具、可召喚 NPC 次數與金幣。</p><div class="chat"><p><b>小明</b><span>人狼資訊</span></p><p class="bot"><b>人狼君</b><span>🎒 你擁有的道具<br>👥 可召喚 NPC：2<br>💰 金幣 520</span></p></div></article>
       <article class="cmd"><h4>人狼遺書:內容</h4><p>設定你死亡時公布的遺書。不到 100 字，最多 5 行，請用半形冒號。</p><div class="chat"><p><b>小明</b><span>人狼遺書:早就說我是好人了</span></p><p class="bot"><b>人狼君</b><span>📜 你的遺書設定如下：<br>早就說我是好人了</span></p></div></article>
@@ -368,7 +371,7 @@ footer a { color: #fff; }
       <article class="cmd"><h4>進村</h4><p>用噗浪的顯示名稱加入。</p><div class="chat"><p><b>小華</b><span>進村</span></p><p class="bot"><b>人狼君</b><span>🚪 小華 進入了村莊</span></p></div></article>
       <article class="cmd"><h4>【希望】名字進村</h4><p>用別的名字匿名加入，最多 15 個字。</p><div class="chat"><p><b>小華</b><i>希望</i><span>路人甲進村</span></p><p class="bot"><b>人狼君</b><span>🚪 路人甲 進入了村莊</span></p></div></article>
       <article class="cmd"><h4>【希望】名字進村（改名）</h4><p>已經進村的人也能這樣改名一次。</p><div class="chat"><p><b>小華</b><i>希望</i><span>路人甲進村</span></p><p class="bot"><b>人狼君</b><span>🎭 小華 將自己匿名為 路人甲</span></p></div></article>
-      <article class="cmd"><h4>使用良民徽章</h4><p>要先進村才能使用。</p><div class="chat"><p><b>小華</b><span>使用良民徽章</span></p><p class="bot"><b>人狼君</b><span>🔰 小華 拿出良民徽章，將它別在胸前</span></p></div></article>
+      <article class="cmd"><h4>使用良民徽章</h4><p>要先進村才能使用，主角村不能用。</p><div class="chat"><p><b>小華</b><span>使用良民徽章</span></p><p class="bot"><b>人狼君</b><span>🔰 小華 拿出良民徽章，將它別在胸前</span></p></div></article>
     </div>
 
     <h3 class="group">👑 報名時回應：村長</h3>
@@ -378,10 +381,7 @@ footer a { color: #fff; }
       <article class="cmd"><h4>【打算】延長報名時間+10</h4><p>延長 10 分鐘。每分鐘 10 金幣，一村最多延長 50 分鐘。</p><div class="chat"><p><b>小明</b><i>打算</i><span>延長報名時間+10</span></p><p class="bot"><b>人狼君</b><span>💰 村長花費 100 金幣<br>⏰ 本村莊報名時間延長 10 分鐘</span></p></div></article>
       <article class="cmd"><h4>@帳號 新名字 命名</h4><p>幫玩家改名，每位玩家一次。</p><div class="chat"><p><b>小明</b><span>@小華的帳號 路人甲 命名</span></p><p class="bot"><b>人狼君</b><span>🎭 村長指定 小華 匿名為 路人甲</span></p></div></article>
       <article class="cmd"><h4>使用轉噗石</h4><p>這則噗要允許轉噗。</p><div class="chat"><p><b>小明</b><span>使用轉噗石</span></p><p class="bot"><b>人狼君</b><span>🔁 人狼君已幫您轉噗，並且延長報名時間 10 分鐘！</span></p></div></article>
-      <article class="cmd"><h4>使用賢者藥水</h4><p>不能和主角道具一起用。</p><div class="chat"><p><b>小明</b><span>使用賢者藥水</span></p><p class="bot"><b>人狼君</b><span>🍷 村長喝下賢者藥水，智商提高到了 180！</span></p></div></article>
-      <article class="cmd"><h4>使用水晶球</h4><p>開占卜師主角村。</p><div class="chat"><p><b>小明</b><span>使用水晶球</span></p><p class="bot"><b>人狼君</b><span>👑 村長成為了本村的主角(占卜師)</span></p></div></article>
-      <article class="cmd"><h4>使用人狼果實</h4><p>開人狼主角村。</p><div class="chat"><p><b>小明</b><span>使用人狼果實</span></p><p class="bot"><b>人狼君</b><span>👑 村長成為了本村的主角(人狼)</span></p></div></article>
-      <article class="cmd"><h4>使用殺生石</h4><p>開妖狐主角村。</p><div class="chat"><p><b>小明</b><span>使用殺生石</span></p><p class="bot"><b>人狼君</b><span>👑 村長成為了本村的主角(妖狐)</span></p></div></article>
+      <article class="cmd"><h4>使用賢者藥水</h4><p>主角村不能用。</p><div class="chat"><p><b>小明</b><span>使用賢者藥水</span></p><p class="bot"><b>人狼君</b><span>🍷 村長喝下賢者藥水，智商提高到了 180！</span></p></div></article>
     </div>
     <p class="tip"><span class="em" aria-hidden="true">🗳️</span><span>遊戲中的投票範例在<a href="#hero">主角村</a>，買賣和開禮物箱的範例在<a href="#items">道具與金幣</a>。</span></p>
   </div>
@@ -422,6 +422,7 @@ footer a { color: #fff; }
       <div class="box"><h4>發了「開村」，人狼君沒有反應？</h4><p>確認你和人狼君是好友，而且這則噗不是偷偷說、沒有關閉回應。人狼君要看得到、也能回應這則噗。</p></div>
       <div class="box"><h4>喊了「進村」卻沒加入？</h4><p>可能是用了匿名回應、村子已經滿 30 人，或這個村只限匿名進村。只限匿名時，請用【希望】名字進村。</p></div>
       <div class="box"><h4>我的名字後面為什麼多了 (2)？</h4><p>同一村不能有相同的名字，撞名時會自動加上編號。</p></div>
+      <div class="box"><h4>開村後才想用主角道具，可以嗎？</h4><p>不行，村莊的類型在開村時就決定了。還在報名時，可以先發一則新噗寫「廢村」，再重新開村。</p></div>
       <div class="box"><h4>怎麼知道自己是什麼職業？</h4><p>一般村要到結算才會公布。村長使用賢者藥水，可以在開始時知道所有人的職業。</p></div>
       <div class="box"><h4>我設定的遺書沒有出現？</h4><p>遺書在死亡時才會公布。占卜師、靈能者和共有者的遺書會改成他們的線索。</p></div>
       <div class="box"><h4>指令為什麼被忽略？</h4><p>短時間內發太多指令會暫時不處理，等一分鐘再試。道具或金幣不夠時，也可能不會有回應。</p></div>
