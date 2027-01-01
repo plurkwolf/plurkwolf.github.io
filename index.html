@@ -49,6 +49,7 @@ li { margin-bottom: 6px; }
 kbd { padding: 1px 8px; font: inherit; font-weight: 700; background: var(--moon); border-radius: 5px; }
 
 .tip { display: flex; gap: 12px; margin: 22px 0 0; padding: 14px 18px; color: var(--ink); background: #fbeec4; border-radius: 10px; }
+.tip > .em { flex: none; }
 
 /* 卡片 */
 .two, .three, .four, .steps, .cmds { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
@@ -177,6 +178,7 @@ footer { padding: 28px 0; font-size: 15px; color: #c5cddd; background: var(--nig
 <section id="start">
   <div class="inner">
     <div class="head"><span class="em" aria-hidden="true">🚀</span><div><h2>快速上手</h2><p>四步就能開始玩，一個人也可以。</p></div></div>
+    <p class="tip" style="margin: 0 0 22px"><span class="em" aria-hidden="true">📢</span><span><strong>關於這個遊戲</strong><br>人狼君是個人興趣做的免費遊戲。規則、價格、獎勵、機率和道具都可能隨時調整，大的調整會盡量公告，不提供補償。遊戲偶爾也可能出錯或暫停，請抱著輕鬆的心情玩。</span></p>
     <ol class="steps">
       <li><span class="em" aria-hidden="true">🤝</span><h3>加好友</h3><p>加人狼君為好友，牠才看得到你的噗。</p></li>
       <li><span class="em" aria-hidden="true">🏡</span><h3>開村</h3><p>發一則新噗，內容包含 <kbd>開村</kbd>。你就是村長，會自動進村。</p></li>
